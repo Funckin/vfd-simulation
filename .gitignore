@@ -1,0 +1,16 @@
+# LTspice generated files (recreated on every run)
+*.raw
+*.log
+*.net
+*.fft
+*.db
+*.op.raw
+
+# Printed plots; the README uses the PNGs
+**/figures/pdf/
+
+# Files waiting to be deleted
+_to_delete/
+
+# MATLAB figure files; the README uses the PNGs
+**/figures/fig/
