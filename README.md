@@ -9,7 +9,7 @@ Each stage of the drive raises one design question, and each phase of the projec
 | 1. Rectifier | What does a diode rectifier do to the grid current? | It draws narrow pulses with 152 % THD. A 1 mH choke brings that to 94 %. |
 | 2. Choke sweep | How large should the line choke be? | About 3 % of base impedance: THD 42 %, and the DC bus only drops from 551 V to 528 V. |
 | 3. Inverter leg | How does PWM make AC, and what does dead time cost? | The load current is within 0.4 % of the hand calculation. 7.5 µs of dead time costs about 20 V. |
-| 4. Simulink drive | What does a drive do for a motor? | V/f control cuts the start-up current from about 65 A to 22 A compared with a direct start. |
+| 4. Simulink drive | What does a drive do for a motor? | V/f control cuts the start-up current from about 69 A to 23 A compared with a direct start. |
 | 5. PWM sweep | Which switching frequency and modulation? | 5 kHz (0.64 % current THD, 98.1 % efficiency). SVPWM gives 15 % more voltage than SPWM. |
 | 6. GUI | Can the results be explored without the code? | A MATLAB app with one tab each for the rectifier, inverter and motor. |
 
@@ -52,7 +52,7 @@ A second circuit adds dead time (0, 3 and 7.5 µs at 5 kHz) by delaying each swi
 
 The Simulink model uses three inverter legs on a 540 V DC link. With the same RL load as Phase 3 it gives the same 27 A peak currents, which checks the model against LTspice. Then the load is replaced by Simscape's 5 HP, 460 V, 60 Hz, 4-pole induction motor.
 
-Switched straight onto 60 Hz, the motor reaches about 1797 rpm in 0.13 s, but the current peaks at about 65 A and the torque at about 75 N·m, nearly 4× the rated 20 N·m.
+Switched straight onto 60 Hz, the motor reaches about 1797 rpm in 0.13 s, but the current peaks at about 69 A and the torque at about 75 N·m, nearly 4× the rated 20 N·m.
 
 With V/f control, the frequency ramps from 0 to 60 Hz in 0.5 s and the modulation index follows it, m = 0.05 + 0.95 · f/60. Keeping V/f constant keeps the motor's flux constant, and the 0.05 is a small boost to cover the stator resistance at low speed. The reference angle is integrated from the frequency (θ = ∫2πf dt) because the frequency changes during the ramp. A 10 N·m load is applied at 1 s.
 
@@ -60,8 +60,8 @@ With V/f control, the frequency ramps from 0 to 60 Hz in 0.5 s and the modulatio
 
 | | Direct start | V/f ramp |
 |---|---|---|
-| Peak current | ≈ 65 A | ≈ 22 A |
-| Peak torque | ≈ 75 N·m | ≈ 30 N·m |
+| Peak current | ≈ 69 A | ≈ 23 A |
+| Peak torque | ≈ 75 N·m | ≈ 33 N·m |
 | Time to full speed | 0.13 s | 0.5 s (set by the ramp) |
 
 Under load the motor settles at about 1755 rpm. The speed oscillates a little between 0.1 and 0.3 s, because open-loop V/f is lightly damped at low frequency.
