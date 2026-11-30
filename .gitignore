@@ -14,3 +14,7 @@ _to_delete/
 
 # MATLAB figure files; the README uses the PNGs
 **/figures/fig/
+
+# Simulink build cache (recreated on every run)
+*.slxc
+slprj/
